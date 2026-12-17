@@ -1,0 +1,208 @@
+
+\documentclass[10pt,twocolumn]{article}
+
+% ---------- Page layout ----------
+\usepackage[letterpaper,margin=0.75in]{geometry}
+\setlength{\columnsep}{0.25in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+
+% ---------- Mathematics ----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+% ---------- Figures ----------
+\usepackage{graphicx}
+\usepackage{float}
+
+% ---------- References and links ----------
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers]{natbib}
+
+% ---------- Typography ----------
+\usepackage{microtype}
+
+% ---------- Title ----------
+\title{\vspace{-1.5em}
+    \textbf{Nonlinear Oscillations in a Carburetor--Engine System}\\
+    \large Mathematical Modeling, Nondimensionalization, and Stability Analysis
+    \vspace{-0.5em}
+}
+
+\author{Charles Girard}
+\date{November 13, 2026}
+
+% ==========================================
+\begin{document}
+
+\maketitle
+\vspace{-1em}
+
+\section*{Motivation}
+The motivating system is a 1978 BMW motorcycle with a Bing Type 64 Constant Velocity (CV) carburetor for each of its two cylinders. At the open throttle position and high torque demand (e.g., highway speeds), the rider experiences oscillating fuel starvation, characterized by periods of acceleration and deceleration. The frequency and jerk are assumed to be known. Candidate Explanations (CE) are: 
+(1) Restricted fuel supply from tank into carburetor,
+(2) Incorrect float needle setting causing premature fuel line closure,
+(3) Needle valve seating or other float system faults,
+(4) Intake manifold air leakage,
+(5) Blocked needle jet,
+(6) Faulty diaphragm/spring, or
+(7) Ignition or timing issues in combustion chamber unrelated to fuel system.
+
+In general, the system is interesting as a set of coupled parameters and feedback mechanisms that could lead to complex dynamic behavior.
+
+\section*{Description}
+\begin{enumerate}[label=\textbf{\arabic*.}] 
+\item \textbf{Carburetor Components}
+The carburetor consists of several key components:
+(1) Float chamber and needle valve assembly, which provides a reservoir of fuel and regulates its flow into the carburetor based on the float position,
+(2) Main jet, which meters the fuel flow from the float chamber reservoir into the carburetor throat,
+(3) Carburetor throat and venturi, which directs the airflow and creates a pressure drop to draw fuel from the main jet into the airstream,
+(4) Slide and diaphragm assembly, which regulates airflow and pressure drop through the venturi,
+(5) Butterfly plate (throttle mechanism), which controls the airflow into the carburetor throat and ultimately the engine's power output, and
+(6) Jet needle, which controls the fuel flow from the main jet into the carburetor throat based on its position within the venturi.
+
+\begin{centering}
+\includegraphics[width=0.7\columnwidth]{carb_full_diagram_1.jpg}
+\par
+\small
+CV Carburetor cutaway diagram showing all key components.
+\end{centering}
+
+
+\item \textbf{Principal Model Variables}
+The full list of state variables of the carburetor system is too long for this document, and the principal variables are highlighted below:
+\begin{center}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.05}
+    \setlength{\tabcolsep}{3pt}
+
+    \begin{tabularx}{\columnwidth}{@{}l X l@{}}
+        \toprule
+        \textbf{Symbol} & \textbf{Meaning} & \textbf{SI units} \\
+        \midrule
+        $h(t)$ & Fuel height in float bowl & m \\
+        $p_v(t)$ & Venturi pressure & Pa \\
+        $Q_a(t)$ & Volumetric airflow rate & $\mathrm{m^3/s}$ \\
+        $s(t)$ & CV slide displacement & m \\
+        $\omega(t)$ & Engine angular speed & $\mathrm{rad/s}$ \\
+        \bottomrule
+    \end{tabularx}
+\end{center}
+\end{enumerate}
+
+\section*{Proposed Mathematical Approach}
+\begin{enumerate}[label=\textbf{\arabic*.}] 
+    \item \textbf{Formulation of Governing Equations}
+    
+    Preliminary work to draft the governing equations has been carried out based on mass conservation, Bernoulli-style approximations, ideal incrompessible orifice flow, and the dynamics of the float and slide mechanisms.
+
+    For example, fuel flow into the float bowl can be modeled:
+    \[
+    Q_\text{in} = C_{d,i}a_v(h(t), \alpha_3) \sqrt{2g(h_T - h(t))},
+    \]
+    Where $C_{d,i}$ is the discharge coefficient of the inlet, $a_v(h(t), \alpha_3)$ is the effective flow area as a function of fuel height and float needle settings, $\alpha_3$ is a float needle setting parameter, and $h_T$ is the fuel level in the tank.
+    
+    If a solution for $\alpha_3$ exists for the inverse problem, it would indicate CE 3 and that the float needle setting should be adjusted.
+
+    Each CE may  have a corresponding system parameter $\alpha_i$ to incorporate into the equations. Another to implement into the $Q_\text{in}$ equation could be the model for CE 1, restricted fuel supply.
+    
+    A simple way to incorporate CE 1 into the $Q_\text{in}$ equation is to introduce a restriction factor $\alpha_1$ that scales the effective flow area or the discharge coefficient:
+    \begin{equation}
+    Q_\text{in} = (1-\alpha_1) C_{d,i}a_v(h(t), \alpha_3) \sqrt{2g(h_T - h(t))}.
+    \end{equation}
+    A more detailed model for $\alpha_1$ would account specifically for its effect on the experienced pressure drop from the fuel tank.
+    There are opportunities to simplify or expand the model as needed based on the model's compatibility with mathematical methods.
+
+    \item \textbf{Nondimensionalizing}
+    
+    Goal: To rewrite the governing equations in a dimensionless form, reducing the number of parameters and identifying key dimensionless groups that govern the system's behavior.
+    For example with parameters
+
+
+        \begin{center}
+            \footnotesize
+            \renewcommand{\arraystretch}{1.05}
+            \setlength{\tabcolsep}{3pt}
+            \begin{tabularx}{\columnwidth}{@{}l X l@{}}
+                \toprule
+                \textbf{Symbol} & \textbf{Meaning} & \textbf{Dimensions}\\
+                \midrule
+                $T_c$ & Characteristic fuel free-fall time & $\mathsf{T}$ \\
+                $T_d$ & Characteristic fuel-depletion time at initial net fuel flow & $\mathsf{T}$ \\
+                $A$ & Float-bowl cross-sectional area & $\mathsf{L}^2$ \\
+                $\Delta h$ & Change in fuel level & $\mathsf{L}$ \\
+                $\Delta Q_0$ & Net initial volumetric fuel outflow & $\mathsf{L}^3\mathsf{T}^{-1}$ \\
+                $g$ & Gravitational acceleration & $\mathsf{L}\mathsf{T}^{-2}$ \\
+                \bottomrule
+            \end{tabularx}
+        \end{center}
+
+        one could yield the independent group
+
+        \begin{equation}
+            \begin{aligned}
+            \Pi_1 = \frac{T_c \Delta Q_0}{A \Delta h} = \frac{T_c}{T_d} = \frac{\Delta Q}{A \sqrt{g \Delta h}}, \\
+            \Pi_2 = \frac{g T_d^2}{\Delta h} = \frac{g A^2 \Delta h}{\Delta Q_0^2}.
+            \end{aligned}
+        \end{equation}
+
+        With nondimensionalization, we determine how the dimensioness groups' behavior depends on the underlying physical parameters and the geometry of the system.
+        Then we interperet which physical parameters have the greatest influence on the system's behavior.
+
+        Similar to the well-studied problem of a pendulum with large $\theta_0$, 
+        \begin{equation}
+        \begin{aligned}
+        \Pi = T \sqrt{\frac{g}{L}} , \quad \ddot{\theta} + \frac{g}{L} \sin\theta = 0 \\ 
+        \implies \Pi = 4 \mathbf{K}\left(\sin\frac{\theta_0}{2}\right),
+        \end{aligned}
+        \end{equation}
+        we propose to analyze the dimensionless groups of our system in a similar manner.
+
+    \item \textbf{Oscillatory Analysis}
+    
+    The goal would be to investigate changes in parameter settings (and model) effect on the stability of the system.
+    Supposing 
+    $$
+        \frac{d \mathbf{x}}{dt} = \mathbf{F}(\mathbf{x}, \alpha_i, \mu)
+    $$
+    where 
+    $\mathbf{x}$ represents the state variables of the system,
+    $\alpha_i$ are the system parameters related to CEs, such as fuel line obstruction,
+    and $\mu$ denotes any known or fixed parameter, such as float bowl area, then
+    we would solve
+    $$
+        \mathbf{F}(\mathbf{x^*}, \alpha_i, \mu) = 0,
+    $$
+    where $\mathbf{x^*}$ represents the equilibrium points of the system.
+
+    Next, we would analyze the stability of these equilibrium points by examining the eigenvalues of the Jacobian matrix.
+    If all eigenvalues have negative real parts, the equilibrium point is stable and we have an indication that our model accurately captures the system's behavior near that equilibrium.
+
+    \item \textbf{The Inverse Problem}
+    
+    The goal would be to answer whether observed system behavior can be used to estimate the underlying system parameters $\alpha_i$ corresponding to different CEs.
+    This would be closer to a stretch goal.
+
+\end{enumerate}
+
+\section*{Expected Results}
+
+The proposed approach will analyze the stability of equilibrium solutions and investigate the existence, frequency, and amplitude of oscillations as functions of the system's dimensionless parameters.
+
+\section*{Literature Review}
+
+We think a reasonable place to start reviewing literature includes:
+\begin{itemize}
+    \item Arias and Shedd (2005), \textit{Steady and dyanmic Models of Fuel and Air Flow in Carburetors for Small Engines, Journal of Fluids Engineering.}
+    % \item Watanabe and Tanaka (1992), *Self-excited Oscillation of Engine Speed Stemming from Air-Fuel Ratio Response of Carburetor: 1st Report, Mathematical Formulation of Lean Hunting Phenomenon,*
+    \item Gao, Tabachnik, and Savescu (1994), \textit{Transfer Function Matrix Identification from Input-Putput Frequency Response Data,}    and
+    \item Bing Type 94 carburetor service/technical documentation (once confirmed applicability to the system under study)
+\end{itemize}
+
+
+\end{document}

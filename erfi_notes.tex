@@ -1,0 +1,179 @@
+
+
+\documentclass[12pt]{article}
+
+% ---------- Page layout ----------
+\usepackage[letterpaper,margin=0.75in]{geometry}
+\setlength{\columnsep}{0.25in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[justification=centering]{caption}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+
+% ---------- Mathematics ----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+% ---------- Figures ----------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+% ---------- References and links ----------
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers]{natbib}
+
+% ---------- Typography ----------
+\usepackage{microtype}
+
+% ---------- Title ----------
+\title{\vspace{-1.5em}
+    \textbf{Working Title}\\
+    \large Working Subtitle
+    \vspace{-0.5em}
+}
+
+% ==========================================
+\begin{document}
+
+**Earlier we derived the standard heat equation**, $ \frac{\partial u ^2 u}{\partial x^2} = \frac{1}{k} \frac{\partial u}{\partial t}$
+
+(What initial conditions were we solving for?):
+$$
+u = u_0 \text{ at }t=0, \quad u=0 \text{ at } x=0.
+$$
+
+We have 2 methods to solve:
+
+**(1) Laplace transform in $t$**,
+
+**(2) Fourier SINE transform in $x$**
+
+Method 1. LT in $t$: 
+
+$$
+\mathcal{U}(x, s) = \mathcal{L}\{u\} = \infty_0^\infty u(x,t) e^{-st} dt
+$$
+
+Use $\mathcal{L}\{\frac{\partial u}{\partial t}\} = s \mathcal{L}\{u\} - u(x,0)$ and $\mathcal{L}\{1\} = \frac{1}{s}$. We get:
+
+$$
+\frac{\partial^2}{\partial x^2} \mathcal{U}(x, s) = \frac{1}{k} s \mathcal{U}.
+$$
+with
+$$
+\mathcal(0,s) = \frac{u_0}{s}.
+$$
+Which looks like the ODE $w'' - \alpha w = 0.$. Solve the ODE for $\mathcal{U}$:
+
+$$
+\mathcal{U}(x, s) = A(S)e^{-e \sqrt{s/k}} + B(s)e^{x\sqrt{s/k}} \text{(Review Difeq to derive this solution).}
+$$
+with
+$$
+w = e^{\lambda x}, \quad \lambda^2 - \alpha = 0.
+$$
+We don't like the second term because it explodes; we don't want exponential growth: $|\mathcal{U}| < \infty \implies B = 0.$
+
+$$ \begin{aligned}
+\implies \mathcal{U}(0,s) = \frac{u_0}{s} \implies A = \mathcal{u_0}{s} \\
+\implies \mathcal{U}(x, s) = \frac{u_0}{s}  e^{-x \sqrt{s/k}}.
+\end{aligned}$$
+
+In HW V, we invert this. We get:
+
+$$
+u(x, t) = u_0 \text{erfc}\left(\frac{x}{2 \sqrt{kt}}\right)
+$$
+
+Where $\text{erfc}$ is the *complimentary error function*.
+
+Note that the term inside the complimentary error function (which is a trancendental function) is dimensionless, which makes sense. Could we have rationalized it was a trancendental function of this value any other way? We did exactly that for this equation in lecture already during our dimensional analysis talks.
+
+**Definition of the error function**:
+
+$$
+\text{erf}(x) = \frac{2}{\sqrt{\pi}}\int_0^x e^{-y^2}dy.
+$$
+
+The value of the integral is numerically computed; it cannot be gotten analytically by any known method. (Is the fact that its unintegrable a confirmed fact? You've read that it does belong to such functions somewhere, no?)
+
+Such that $\text{erf}(0) = 0$ and $\text{erf}(\infty) = 1$. And by the fundamental theorem of calculus, its derivative is known evrywhere and is monotone increasing everywhere. 
+
+**Complimentary error function**:
+
+$$ 
+\text{erfc}(x) = 1-\text{erf}(x) = \frac{2}{\sqrt{\pi}}\int_x^\infty e^{-y^2}dy.
+$$
+
+Remark: Other special functions along with this can be researched at dlmf.nist.gov. Other special fuctions are the Gaussian $\Gamma(x)$ and Bessel $J_n(x)$.
+
+**Method 2** Fourier Sine in $x$.
+
+Remark: Laplace in $x$ doe s not work because of the second partial derivative term; we would need to know somehting about the first derivative that we don't know (why?)
+
+Note that $k$ is a parameter in the heat equation. So, we use a different symbol for our Fourier Sine transform variable. We will use $K$.
+
+Then, define $\mathcal{U}_\text{S}(K, t) = \int_0^\infty u(x, t)\sin(Kx)dx = \mathcal{F}_\text{S}\{u\}$.
+
+Recall:
+$$
+\mathcal{F}_\text{S} \{\frac{d^2f}{dx^2}\} = -K^2\mathcal{F}_\text{S}\{f\} + Kf(0).
+$$
+
+Compare this to Laplace:
+
+$$
+\mathcal{L}\{\frac{d^2f}{dx^2}\} = s^2 \mathcal{L}\{f\} -sf(0)-f'(0).
+$$
+
+Compare thsi fo Fourier Cosine:
+
+$$
+\mathcal{F}_\text{C} \{\frac{d^2f}{dx^2}\} = -K^2\mathcal{F}_\text{C}\{f\} + Kf'(0).
+$$
+
+So, using Fourier Sine in x we get:
+$$
+-K^2\mathcal{U}_\text{S} + Ku_0 = \frac{1}{k} \frac{\partial}{\partial t} \mathcal{U}_\text{S}(K, t).
+$$
+
+i.e.,
+$$
+\frac{\partial}{\partial t}\mathcal{U}_\text{S} + kK^2 \mathcal{U}_\text{S} = kKu_0.
+$$
+
+This si a first order ODE for $\mathcal{U}_\text{S}(K,t).$ Also, since $u(x,0) = 0$, we get $\mathcal{U}_\text{S}(K,0) = 0$. (Confirm going through the Fourier Sine Transfor with $u(x, t) = 0$
+ at $t=0$)
+
+ Thf. the general solution is:
+
+$$
+\mathcal{U}_\text{S}(K, x) = \frac{u_0}{K} + A(K)e^{-kK^2 t}. \, \text{(Derive?)}
+$$
+
+And using the side condition,
+$$
+\mathcal{U}_\text{S}(K, 0) = \frac{u_o}{K} \left( 1-e^{-kK^2t}\right).
+$$
+
+With Fourier Sine, we have a inversion for this:
+
+$$
+u(x,t) = \frac{2}{\pi} u_0 \int_0^\infty \frac{1}{K} \left(1-e^{-kK^2 t}\right) \sin(Kx) dK.
+$$
+
+It takes some work, but one can show that this is the same complimentary error answer as Method 1.
+
+Ex.: First integral , (by $\int_0^\infty \frac{\sin y}{x}dx = \frac{\pi}{2}$):
+$$
+\int_0^\infty \frac{\sin(Kx)}{K}dK = \frac{\pi}{2} \quad \text{(See why the above implies this? How does substituting $Kx$ for $y$ yield?)}
+$$
+
+\end{document}

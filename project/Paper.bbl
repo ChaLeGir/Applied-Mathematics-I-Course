@@ -1,0 +1,76 @@
+\begin{thebibliography}{10}
+
+\bibitem{arias2005}
+D.~A. Arias and T.~A. Shedd.
+\newblock Steady and dynamic models of fuel and air flow in carburetors for
+  small engines.
+\newblock {\em Journal of Fluids Engineering}, 127:778--786, 2005.
+
+\bibitem{wengert2005}
+Joerg Wengert.
+\newblock On-board diagnostics in engine management systems for motorcycles.
+\newblock Technical Report 2005-32-0103, SAE International, 2005.
+
+\bibitem{epa2003motorcycles}
+{U.S. Environmental Protection Agency}.
+\newblock Final regulatory support document: Control of emissions from highway
+  motorcycles.
+\newblock Technical report, U.S. Environmental Protection Agency, 2003.
+\newblock Chapter 5, Table 5.3-3.
+
+\bibitem{norouzi2021}
+Armin Norouzi, Hamed Heidarifar, Mahdi Shahbakhti, Charles~Robert Koch, and
+  Hoseinali Borhan.
+\newblock Model predictive control of internal combustion engines: A review and
+  future directions.
+\newblock {\em Energies}, 14(19):6251, 2021.
+
+\bibitem{barber2003}
+Jamie Barber.
+\newblock The informally trained mechanic: Skill acquisition in the workplace.
+\newblock {\em Journal of Vocational Education and Training}, 55(2):133--148,
+  2003.
+
+\bibitem{lancaster1987}
+Juliana~S. Lancaster and Janet~L. Kolodner.
+\newblock Problem solving in a natural task as a function of experience.
+\newblock In {\em Proceedings of the Annual Meeting of the Cognitive Science
+  Society}, 1987.
+
+\bibitem{ase2026}
+{National Institute for Automotive Service Excellence}.
+\newblock {\em ASE Certification: Need to Know}, 2026.
+\newblock p. 6.
+
+\bibitem{bing64}
+{BING}.
+\newblock {\em {BING Constant Depression Carburettor Type 64-3}}, 1980.
+
+\bibitem{moss1980}
+P.~J. Moss.
+\newblock Pulsation enrichment in carburettors.
+\newblock {\em Automotive Engineer}, 5(4):53--56, 1980.
+
+\bibitem{heywood1988}
+John~B. Heywood.
+\newblock {\em Internal Combustion Engine Fundamentals}.
+\newblock McGraw-Hill, New York, 1988.
+
+\bibitem{berg2014}
+Robert~F. Berg, Eric~F. May, and Michael~R. Moldover.
+\newblock Viscosity ratio measurements with capillary viscometers.
+\newblock {\em Journal of Chemical \& Engineering Data}, 59(1):116--124, 2014.
+
+\bibitem{harrison2004}
+M.~F. Harrison and A.~Dunkley.
+\newblock The acoustics of racing engine intake systems.
+\newblock {\em Journal of Sound and Vibration}, 271(3--5):959--984, 2004.
+
+\bibitem{kawasaki1986}
+T.~Kawasaki, M.~Naitoh, and T.~Takamaru.
+\newblock A two-dimensional numerical analysis of fuel flow in a carburetor:
+  1st report, numerical simulation of fuel flow in carburetor.
+\newblock {\em Transactions of the Japan Society of Mechanical Engineers,
+  Series B}, 52:3718--, 1986.
+
+\end{thebibliography}
